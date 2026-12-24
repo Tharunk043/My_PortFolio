@@ -132,6 +132,7 @@ dt { font-size: 1.36em; font-weight: 750; letter-spacing: -.025em; }
 .contact h2 { margin: auto 0; font-size: min(100cqi / 4.76, (100svh - 250px) / .9); line-height: .84; white-space: nowrap; }
 .contact .actions { align-items: center; }
 .mail { min-height: clamp(56px, 5vw, 76px); padding: 0 1.05em; background: var(--cobalt); font-size: clamp(17px, 1.75vw, 27px); letter-spacing: -.01em; }
+@media (max-width: 360px) { .mail { font-size: 15px; } }
 .elsewhere { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; min-height: 48px; }
 #copied { font-size: .84em; }
 #dot { z-index: 3; visibility: hidden; position: absolute; left: 0; top: 0; width: 400px; height: 400px; margin: -200px 0 0 -200px; border-radius: 50%; background: var(--cobalt); pointer-events: none; will-change: transform; }

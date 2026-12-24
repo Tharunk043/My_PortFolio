@@ -60,4 +60,4 @@ The site is on Cloudflare Pages by direct upload, so pushing here does not updat
 
 ## Contact
 
-[tharunvelamakuru@gmail.com](mailto:tharunvelamakuru@gmail.com) · [LinkedIn](https://linkedin.com/in/tharun-velamakuru)
+[tharunvelamakuru143@gmail.com](mailto:tharunvelamakuru143@gmail.com) · [LinkedIn](https://linkedin.com/in/tharun-velamakuru)

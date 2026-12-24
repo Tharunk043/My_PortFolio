@@ -166,7 +166,7 @@ if (!calm) {
 if (!calm) { const b = $('.branches'); b.classList.add('wait'); whenSeen(b, () => b.classList.remove('wait')); }
 
 /* Copy the address */
-const EMAIL = 'tharunvelamakuru@gmail.com', toast = $('.toast');
+const EMAIL = 'tharunvelamakuru143@gmail.com', toast = $('.toast');
 async function copy() {
   try { await navigator.clipboard.writeText(EMAIL); toast.textContent = 'Address copied'; }
   catch { toast.textContent = `Copying is blocked here. Write to ${EMAIL}`; }
