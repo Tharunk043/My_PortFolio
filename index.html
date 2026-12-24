@@ -1,310 +1,162 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Tharun Velamakuru | Full Stack Developer</title>
-  <meta name="description" content="Tharun Velamakuru — Full Stack Developer building real-time apps that ship to production."/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <link rel="stylesheet" href="style.css"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tharun Velamakuru, full stack developer</title>
+  <meta name="description" content="Tharun Velamakuru is a full stack developer in India who builds apps where one person acts and everyone else sees it happen. Open to full-time SDE roles.">
+  <meta name="theme-color" content="#05070e">
+  <link rel="canonical" href="https://tharunvelamakuru.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tharunvelamakuru.pages.dev/">
+  <meta property="og:title" content="Tharun Velamakuru, full stack developer">
+  <meta property="og:description" content="I build apps where one person acts and everyone else sees it happen.">
+  <meta property="og:image" content="https://tharunvelamakuru.pages.dev/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070e'/%3E%3Cg fill='none' stroke='%23ffb36b'%3E%3Ccircle cx='16' cy='16' r='7' stroke-width='2.4'/%3E%3Cellipse cx='16' cy='17' rx='13.5' ry='3' stroke-width='2' transform='rotate(-12 16 17)'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Not render-blocking: a slow font server must not hold the page back -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..600&display=swap"></noscript>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('live')</script>
+  <script src="main.js" defer onerror="document.documentElement.classList.remove('live')"></script>
 </head>
 <body>
-  <canvas id="bg"></canvas>
-  <div id="cursor"></div>
-  <div id="cursor-glow"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="sky" aria-hidden="true"></canvas>
 
-  <!-- NAV -->
-  <nav id="nav">
-    <div class="nav-inner">
-      <a href="#" class="logo">TV<span>.</span></a>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <a href="https://github.com/Tharunk043" target="_blank" class="nav-btn">GitHub ↗</a>
-    </div>
-  </nav>
+  <header>
+    <a class="brand" href="#top" translate="no">Tharun<span> Velamakuru</span></a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="motion" type="button" aria-label="Pause motion" hidden><i aria-hidden="true"></i></button>
+  </header>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-left">
-      <div class="tag-pill"><span class="pulse-dot"></span>Open to opportunities</div>
-      <p class="hi">Hello, I'm</p>
-      <h1 class="name">Tharun<br><span id="typed-name">Velamakuru</span></h1>
-      <div class="roles-wrap">
-        <span class="building">I build</span>
-        <div class="role-slider">
-          <span>Backend Systems</span>
-          <span>Real-time Apps</span>
-          <span>Full Stack Products</span>
-          <span>AI-Powered Tools</span>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" data-scene="0">
+      <div class="stage" aria-hidden="true"></div>
+      <div class="copy">
+        <h1 translate="no"><span><b>Tharun</b></span> <span><b>Velamakuru</b></span></h1>
+        <div class="intro">
+          <p class="lead">I’m a full stack developer. I build apps where one person acts and everyone else sees it happen.</p>
+          <p class="actions">
+            <a class="button" href="#work">See the work</a>
+            <a class="link" href="#contact">Contact me</a>
+          </p>
+          <p class="note">Open to full-time SDE roles, in India or remote.</p>
         </div>
       </div>
-      <p class="tagline">Shipping production apps with <strong>real users</strong>.<br>Built <strong>Schedula</strong> → 10+ live users. Building <strong>StruxaOps</strong>.</p>
-      <div class="cta-row">
-        <a href="#projects" class="btn-glow">View Projects</a>
-        <a href="#contact" class="btn-outline">Contact Me</a>
-      </div>
-      <div class="stats-row">
-        <div class="stat-box"><span class="snum" data-target="10">0</span><span class="snum">+</span><span class="slabel">Live Users</span></div>
-        <div class="sdiv"></div>
-        <div class="stat-box"><span class="snum" data-target="5">0</span><span class="snum">+</span><span class="slabel">Projects</span></div>
-        <div class="sdiv"></div>
-        <div class="stat-box"><span class="snum" data-target="2">0</span><span class="snum">+</span><span class="slabel">Years</span></div>
-      </div>
-    </div>
+    </section>
 
-    <div class="hero-right" id="heroRight">
-      <div class="photo-scene">
-        <div class="ring r1"></div>
-        <div class="ring r2"></div>
-        <div class="ring r3"></div>
-        <div class="ring r4"></div>
-        <div class="photo-frame">
-          <img src="https://avatars.githubusercontent.com/u/135613245?v=4" alt="Tharun Velamakuru" class="photo"/>
-          <div class="photo-shine"></div>
+    <div id="work">
+      <section class="project right" data-scene="1" aria-labelledby="p1">
+        <div class="pin">
+          <div class="stage" aria-hidden="true">
+            <span class="cue">Date</span><span class="cue">Time</span><span class="cue">Confirm</span>
+          </div>
+          <div class="copy">
+            <h2 id="p1" translate="no">Schedula</h2>
+            <p>An appointment app for doctors and patients. Find a doctor, pick a date, pick a time, confirm. It’s live, with 10+ people using it.</p>
+            <p class="stack">Kotlin, Jetpack Compose, Material 3</p>
+            <p><a class="link" href="https://github.com/Tharunk043/Schedula">Android prototype on GitHub</a></p>
+          </div>
         </div>
-        <div class="orbit-dot od1"></div>
-        <div class="orbit-dot od2"></div>
-        <div class="orbit-dot od3"></div>
-      </div>
-      <div class="tech-badge tb1"><span>⚡</span> Spring Boot</div>
-      <div class="tech-badge tb2"><span>🔥</span> React</div>
-      <div class="tech-badge tb3"><span>🐍</span> FastAPI</div>
-      <div class="tech-badge tb4"><span>🟢</span> Node.js</div>
-    </div>
-    <div class="scroll-hint"><div class="scroll-bar"></div><span>scroll</span></div>
-  </section>
+      </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="section">
-    <div class="section-label">01 — About</div>
-    <h2 class="section-h">Who I Am</h2>
-    <div class="about-wrap">
-      <div class="about-text reveal">
-        <p>I'm a <strong>Full Stack Developer</strong> who ships code that real people actually use — not just demo projects for resumes.</p>
-        <p>I built <strong>Schedula</strong> end-to-end — designed, coded, deployed, and maintained with <strong>10+ concurrent real-time users</strong>. Currently building <strong>StruxaOps</strong>, going deeper into infrastructure and DevOps tooling.</p>
-        <p>My philosophy: <em>ship fast, listen to users, iterate hard.</em></p>
-        <div class="about-socials">
-          <a href="https://github.com/Tharunk043" target="_blank" class="social-chip">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-            GitHub
-          </a>
-          <a href="https://linkedin.com/in/tharun-velamakuru" target="_blank" class="social-chip">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            LinkedIn
-          </a>
+      <section class="project below" data-scene="2" aria-labelledby="p2">
+        <div class="pin">
+          <div class="stage" aria-hidden="true">
+            <span class="cue">201, booked</span><span class="cue">409, taken</span><span class="cue">Next free day</span>
+          </div>
+          <div class="copy">
+            <h2 id="p2">Appointment Scheduler</h2>
+            <div>
+              <p>The booking API behind a clinic. When two people reach for the same slot, a unique key on doctor, date and time lets one of them in. The other gets a 409, and can ask for the next free day.</p>
+              <p class="stack">NestJS, TypeORM, PostgreSQL or SQLite, Jest</p>
+              <p><a class="link" href="https://github.com/Tharunk043/appointment-schedular">Appointment Scheduler on GitHub</a></p>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="about-cards reveal">
-        <div class="acard glass"><div class="acard-icon">🎓</div><div><b>B.Tech CS</b><p>Computer Science Engineering</p></div></div>
-        <div class="acard glass"><div class="acard-icon">💼</div><div><b>Current</b><p>Startup Developer · Backend</p></div></div>
-        <div class="acard glass"><div class="acard-icon">📍</div><div><b>Location</b><p>India · Open to Remote</p></div></div>
-        <div class="acard glass"><div class="acard-icon">🚀</div><div><b>Building</b><p>Schedula · StruxaOps</p></div></div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="section">
-    <div class="section-label">02 — Skills</div>
-    <h2 class="section-h">Tech Stack</h2>
-    <div class="skills-wrap">
-      <div class="skill-group reveal">
-        <div class="sg-title">Backend</div>
-        <div class="sg-pills">
-          <div class="pill">Java</div><div class="pill">Spring Boot</div><div class="pill">Python</div>
-          <div class="pill">FastAPI</div><div class="pill">Node.js</div><div class="pill">WebSockets</div><div class="pill">REST APIs</div>
+      <section class="project above" data-scene="3" aria-labelledby="p3">
+        <div class="pin">
+          <div class="stage" aria-hidden="true">
+            <span class="cue">Admin<b>Placed</b></span><span class="cue">Buyer<b>Placed</b></span>
+          </div>
+          <div class="copy">
+            <h2 id="p3" translate="no">ShopLive</h2>
+            <div>
+              <p>An online shop with a live order tracker. The admin moves an order forward, the server broadcasts it over WebSockets, and the buyer’s tracker follows without a refresh.</p>
+              <p class="stack">React, Spring Boot, STOMP, MongoDB, Redis, Stripe</p>
+              <p><a class="link" href="https://github.com/Tharunk043/ShopLive">ShopLive on GitHub</a></p>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="skill-group reveal">
-        <div class="sg-title">Frontend</div>
-        <div class="sg-pills">
-          <div class="pill">React</div><div class="pill">Next.js</div><div class="pill">TypeScript</div>
-          <div class="pill">JavaScript</div><div class="pill">HTML/CSS</div><div class="pill">Tailwind</div>
-        </div>
-      </div>
-      <div class="skill-group reveal">
-        <div class="sg-title">Database & Cloud</div>
-        <div class="sg-pills">
-          <div class="pill">MongoDB</div><div class="pill">MySQL</div><div class="pill">MongoDB Atlas</div>
-          <div class="pill">Docker</div><div class="pill">Firebase</div>
-        </div>
-      </div>
-      <div class="skill-group reveal">
-        <div class="sg-title">Tools & AI</div>
-        <div class="sg-pills">
-          <div class="pill">Git</div><div class="pill">OpenCV</div><div class="pill">Kotlin</div>
-          <div class="pill">Android</div><div class="pill">Swagger</div><div class="pill">Postman</div>
-        </div>
-      </div>
-    </div>
-    <div class="orbit-wrap reveal">
-      <div class="orbit-sys">
-        <div class="o-ring or1">
-          <div class="o-node" style="--a:0deg">Java</div>
-          <div class="o-node" style="--a:72deg">React</div>
-          <div class="o-node" style="--a:144deg">Python</div>
-          <div class="o-node" style="--a:216deg">Node</div>
-          <div class="o-node" style="--a:288deg">Docker</div>
-        </div>
-        <div class="o-ring or2">
-          <div class="o-node2" style="--a:36deg">MongoDB</div>
-          <div class="o-node2" style="--a:108deg">FastAPI</div>
-          <div class="o-node2" style="--a:180deg">Spring</div>
-          <div class="o-node2" style="--a:252deg">TypeScript</div>
-          <div class="o-node2" style="--a:324deg">OpenCV</div>
-        </div>
-        <div class="o-center"><span>&lt;/&gt;</span></div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- PROJECTS -->
-  <section id="projects" class="section">
-    <div class="section-label">03 — Projects</div>
-    <h2 class="section-h">What I've Built</h2>
+      <section class="project loom" data-scene="4" aria-labelledby="p4">
+        <div class="pin">
+          <div class="stage" aria-hidden="true"></div>
+          <div class="copy">
+            <h2 id="p4" translate="no">StruxaOps</h2>
+            <p>What I’m building now: a platform for infrastructure and DevOps work, aimed at scale, observability and developer productivity. It’s still going up, so there is nothing public to open yet.</p>
+          </div>
+        </div>
+      </section>
 
-    <!-- FEATURED: SCHEDULA -->
-    <div class="featured reveal">
-      <div class="feat-badge">⭐ Live Production App</div>
-      <div class="feat-body">
-        <div class="feat-text">
-          <h3>Schedula</h3>
-          <p>A real-time scheduling application built and deployed solo — end to end. Powers <strong>10+ concurrent live users</strong> with WebSocket-based synchronization, zero conflicts, and zero downtime.</p>
-          <div class="feat-tags"><span>Real-time</span><span>WebSockets</span><span>10+ Users</span><span>Production</span></div>
-          <a href="https://github.com/Tharunk043" target="_blank" class="btn-glow sm">GitHub ↗</a>
+      <section class="project between" data-scene="5" aria-labelledby="p5">
+        <div class="pin">
+          <div class="stage" aria-hidden="true"></div>
+          <div class="copy">
+            <h2 id="p5" translate="no">PersonaAI</h2>
+            <p>Write an AI persona, chat with it, or put two of them in a debate.</p>
+            <p class="stack">React, Express, MongoDB</p>
+            <p><a class="link" href="https://github.com/Tharunk043/PersonaAI">PersonaAI on GitHub</a></p>
+          </div>
         </div>
-        <div class="feat-img-wrap">
-          <img src="img/schedula.png" alt="Schedula App" class="feat-img" loading="lazy"/>
-          <div class="live-badge-over"><span class="live-dot-sm"></span> 10+ Active Users Live</div>
-        </div>
-      </div>
+      </section>
     </div>
 
-    <!-- PROJECT CARDS -->
-    <div class="proj-grid">
-
-      <div class="pcard glass reveal" data-tilt>
-        <div class="pimg-wrap">
-          <img src="img/facial.png" alt="Facial Recognition" class="pimg" loading="lazy"/>
-          <div class="pimg-overlay"><span>AI / ML</span></div>
+    <div class="rest" data-scene="6">
+      <div class="stage" aria-hidden="true"></div>
+      <section class="about" id="about" aria-labelledby="who">
+        <img src="img/tharun.jpg" width="373" height="373" alt="Tharun standing on an open road, hands in jacket pockets" loading="lazy">
+        <div class="bio">
+          <h2 id="who">About me</h2>
+          <p>I like code that ends up in someone’s hands, not only in a repository. I work at a startup, mostly on the backend, and I’ve been building for 2+ years. I ship early, listen to the people using it, and change what isn’t working.</p>
+          <p>I have a B.Tech in Computer Science. I live in India and I’m open to remote work.</p>
         </div>
-        <div class="pcard-body">
-          <h4>Facial Recognition Attendance</h4>
-          <p>AI-driven attendance using OpenCV & Haar Cascade. Spring Boot backend with real-time face detection and scalable record management.</p>
-          <div class="ptags"><span>Python</span><span>OpenCV</span><span>Spring Boot</span><span>JS</span></div>
-          <a href="https://github.com/Tharunk043/Facial-Based-Attendance-System-Back-End" target="_blank" class="plink">View on GitHub ↗</a>
-        </div>
-      </div>
-
-      <div class="pcard glass reveal" data-tilt>
-        <div class="pimg-wrap">
-          <img src="img/medical.png" alt="Medical Shop" class="pimg" loading="lazy"/>
-          <div class="pimg-overlay"><span>Full Stack</span></div>
-        </div>
-        <div class="pcard-body">
-          <h4>Medical Shop Automation</h4>
-          <p>Complete medical shop management system with JSP/Servlets, MySQL, billing, inventory and customer management features.</p>
-          <div class="ptags"><span>JSP</span><span>Servlets</span><span>MySQL</span><span>HTML/CSS</span></div>
-          <a href="https://github.com/Tharunk043/Medical-Shop-Automation" target="_blank" class="plink">View on GitHub ↗</a>
-        </div>
-      </div>
-
-      <div class="pcard glass reveal" data-tilt>
-        <div class="pimg-wrap">
-          <img src="img/chat.png" alt="Chat App" class="pimg" loading="lazy"/>
-          <div class="pimg-overlay"><span>Backend</span></div>
-        </div>
-        <div class="pcard-body">
-          <h4>Social Media Platform Backend</h4>
-          <p>Real-time messaging with Java WebSockets for persistent bidirectional communication. Multi-user, instant delivery, AWT desktop UI.</p>
-          <div class="ptags"><span>Java</span><span>WebSockets</span><span>AWT</span><span>Swing</span></div>
-          <a href="https://github.com/Tharunk043/ChatAppJava" target="_blank" class="plink">View on GitHub ↗</a>
-        </div>
-      </div>
-
-      <div class="pcard glass reveal" data-tilt>
-        <div class="pimg-wrap">
-          <img src="img/fastapi.png" alt="FastAPI Cloud" class="pimg" loading="lazy"/>
-          <div class="pimg-overlay"><span>Backend</span></div>
-        </div>
-        <div class="pcard-body">
-          <h4>Cloud Data REST API</h4>
-          <p>Scalable REST API with FastAPI, full CRUD, JWT auth, MongoDB Atlas cloud storage, Docker containerisation and Swagger UI docs.</p>
-          <div class="ptags"><span>Python</span><span>FastAPI</span><span>MongoDB</span><span>Docker</span></div>
-          <a href="https://github.com/Tharunk043/fastapi-env" target="_blank" class="plink">View on GitHub ↗</a>
-        </div>
-      </div>
-
-      <div class="pcard glass reveal" data-tilt>
-        <div class="pimg-wrap">
-          <img src="img/calculator.png" alt="Calculator App" class="pimg" loading="lazy"/>
-          <div class="pimg-overlay"><span>Mobile</span></div>
-        </div>
-        <div class="pcard-body">
-          <h4>Smart Calculator App</h4>
-          <p>Feature-rich Android calculator in Kotlin with basic and advanced mathematical operations, clean material design UI.</p>
-          <div class="ptags"><span>Kotlin</span><span>Android</span><span>Material UI</span></div>
-          <a href="https://github.com/Tharunk043" target="_blank" class="plink">View on GitHub ↗</a>
-        </div>
-      </div>
-
-      <div class="pcard glass reveal struxaops" data-tilt>
-        <div class="pimg-wrap">
-          <img src="img/struxaops.png" alt="StruxaOps" class="pimg" loading="lazy"/>
-          <div class="pimg-overlay wip-overlay"><span>🔥 In Progress</span></div>
-        </div>
-        <div class="pcard-body">
-          <h4>StruxaOps</h4>
-          <p>Next-gen infrastructure and DevOps platform. Currently in active development for scale, observability and dev productivity.</p>
-          <div class="ptags"><span>Backend</span><span>DevOps</span><span>Infra</span></div>
-          <div class="wip">🔨 Work In Progress</div>
-        </div>
-      </div>
-
+        <dl>
+          <div><dt>Backend</dt><dd>Java, Spring Boot, Python, FastAPI, Node.js, NestJS, WebSockets, REST</dd></div>
+          <div><dt>Frontend</dt><dd>React, Next.js, TypeScript, JavaScript, Tailwind, HTML, CSS</dd></div>
+          <div><dt>Data and cloud</dt><dd>MongoDB, MySQL, Firebase, Docker</dd></div>
+          <div><dt>Mobile and tools</dt><dd>Kotlin, Android, OpenCV, Git, Postman, Swagger</dd></div>
+        </dl>
+      </section>
     </div>
-  </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="section">
-    <div class="section-label">04 — Contact</div>
-    <h2 class="section-h">Let's Connect</h2>
-    <div class="contact-wrap">
-      <div class="contact-left reveal">
-        <p class="contact-intro">Actively looking to grow from my startup experience into a full-time SDE role. If you're building something exciting, let's talk.</p>
-        <div class="contact-links">
-          <a href="mailto:tharunvelamakuru@gmail.com" class="clink glass"><span>📧</span><div><b>Email</b><small>tharunvelamakuru@gmail.com</small></div></a>
-          <a href="https://github.com/Tharunk043" target="_blank" class="clink glass"><span>💻</span><div><b>GitHub</b><small>github.com/Tharunk043</small></div></a>
-          <a href="https://linkedin.com/in/tharun-velamakuru" target="_blank" class="clink glass"><span>🔗</span><div><b>LinkedIn</b><small>linkedin.com/in/tharun-velamakuru</small></div></a>
-        </div>
+    <section class="contact" id="contact" data-scene="7" aria-labelledby="talk">
+      <div class="stage" aria-hidden="true"></div>
+      <div class="copy">
+        <h2 id="talk">Write to me</h2>
+        <p>I’m looking for a full-time SDE role. If you’re building something exciting, I’d like to hear about it.</p>
+        <p class="mail"><a href="mailto:tharunvelamakuru@gmail.com">tharunvelamakuru@<wbr>gmail.com</a></p>
+        <p class="actions">
+          <button class="button" id="copy" type="button" data-email="tharunvelamakuru@gmail.com" hidden>Copy address</button>
+          <a class="link" href="https://github.com/Tharunk043">GitHub</a>
+          <a class="link" href="https://linkedin.com/in/tharun-velamakuru">LinkedIn</a>
+        </p>
+        <p id="copied" role="status"></p>
       </div>
-      <form class="contact-form glass reveal" id="cform">
-        <h3>Send a Message</h3>
-        <input type="text" placeholder="Your Name" class="finput" required/>
-        <input type="email" placeholder="Your Email" class="finput" required/>
-        <textarea placeholder="Your Message" rows="4" class="finput" required></textarea>
-        <button type="submit" class="btn-glow fw">Send Message ✉️</button>
-      </form>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-inner">
-      <span class="logo">TV<span>.</span></span>
-      <p>Built by <strong>Tharun Velamakuru</strong> · Shipping real products 🚀</p>
-      <div class="footer-links">
-        <a href="https://github.com/Tharunk043" target="_blank">GitHub</a>
-        <a href="https://linkedin.com/in/tharun-velamakuru" target="_blank">LinkedIn</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js"></script>
+    </section>
+  </main>
 </body>
 </html>
