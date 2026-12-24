@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tharun Velamakuru, full stack developer</title>
+  <meta name="description" content="Tharun Velamakuru is a full stack developer in India who builds apps where one person acts and everyone else sees it happen. Open to full-time SDE roles.">
+  <meta name="theme-color" content="#252c2e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f7b48c'/%3E%3Crect x='4' y='4' width='24' height='24' rx='4' fill='%23b4d9a8'/%3E%3Crect x='8' y='8' width='16' height='16' rx='2' fill='%239cc4f5'/%3E%3Cpath d='M11.5 12h9v2.6h-3.1V21h-2.8v-6.4h-3.1z' fill='%231a2022'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..600&family=Onest:wght@200..800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('live')</script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="#top" translate="no">Tharun<span> Velamakuru</span></a>
+    <button class="find" type="button" data-palette hidden aria-label="Search or jump to a section">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.6 3.6"/></svg>
+      <span>Search or jump to…</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="box">
+        <h1 translate="no">Tharun <span>Velamakuru</span></h1>
+        <p class="size" aria-hidden="true">h1</p>
+      </div>
+      <div class="hello">
+        <p class="lead">I’m a full stack developer. I build apps where one person acts and everyone else sees it happen.</p>
+        <p class="actions">
+          <a class="btn" href="#work">See the work</a>
+          <a class="btn quiet" href="#contact">Contact me</a>
+        </p>
+        <p class="note">Open to full-time SDE roles, in India or remote.</p>
+      </div>
+      <form class="pane styles" aria-label="Change how the name looks">
+        <p class="tab"><b>style.css</b><span class="hint">Drag a value. The name follows.</span></p>
+        <div class="rules">
+          <p>h1 {</p>
+          <label><span>font-weight: <output>580</output>;</span><input type="range" name="weight" min="200" max="800" step="10" value="580" aria-label="Font weight"></label>
+          <label><span>letter-spacing: <output>-0.03em</output>;</span><input type="range" name="track" min="-0.07" max="0" step="0.005" value="-0.03" data-unit="em" aria-label="Letter spacing"></label>
+          <label class="sage"><span>padding: <output>22px</output>;</span><input type="range" name="pad" min="4" max="40" value="22" data-unit="px" aria-label="Padding"></label>
+          <label class="butter"><span>border: <output>6px</output> solid;</span><input type="range" name="line" min="0" max="16" value="6" data-unit="px" aria-label="Border"></label>
+          <label class="peach"><span>margin: <output>18px</output>;</span><input type="range" name="gap" min="4" max="32" value="18" data-unit="px" aria-label="Margin"></label>
+          <p>}</p>
+        </div>
+      </form>
+    </section>
+
+    <div id="work">
+      <p class="intro">Each project opens in the tool that explains it best. Dark panes are what I see. Light panes are what everyone else sees. <span>The demos run inside this page with sample data, and quoted code names its file.</span></p>
+
+      <section class="project schedula" id="schedula" aria-labelledby="p1">
+        <div class="say">
+          <h2 id="p1" translate="no">Schedula</h2>
+          <p>An appointment app for doctors and patients. Find a doctor, pick a date, pick a time, confirm. It’s live, with 10+ people using it.</p>
+          <p class="stack">Kotlin, Jetpack Compose, Material 3</p>
+          <p><a class="link" href="https://github.com/Tharunk043/Schedula">Android prototype on GitHub</a></p>
+          <p class="tip">Press a button in the app to see the lines that draw it.</p>
+        </div>
+
+        <div class="window" data-at="3">
+          <div class="pane editor">
+            <p class="tab"><b>BookingScreen.kt</b></p>
+            <div class="crumbs" role="group" aria-label="Booking step">
+              <button type="button" data-go="0">DateStep</button>
+              <button type="button" data-go="1">TimeStep</button>
+              <button type="button" data-go="2">ConfirmStep</button>
+            </div>
+            <div class="stackup">
+              <pre class="code" data-view="0"><code>
+<span data-n="171">private fun DateStep(vm: BookingViewModel) {</span>
+<span>    // …</span>
+<span data-n="174" data-key="d0">    SectionHeader("Select Date")</span>
+<span data-n="175">    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {</span>
+<span data-n="176" data-key="d1">        items(quickDates) { date -></span>
+<span data-n="177" data-key="d1">            FilterChip(</span>
+<span data-n="178" data-key="d1">                selected = uiState.selectedDate == date,</span>
+<span data-n="179" data-key="d1">                onClick = { vm.onDateSelect(date) },</span>
+<span data-n="180" data-key="d1">                label = { Text(date) },</span>
+<span>    // …</span>
+<span data-n="212" data-key="d2">    PrimaryButton(</span>
+<span data-n="213" data-key="d2">        text = "Next",</span>
+<span data-n="214" data-key="d2">        onClick = vm::onNextFromDate,</span>
+<span data-n="215" data-key="d2">        enabled = uiState.selectedDate.isNotEmpty(),</span>
+</code></pre>
+              <pre class="code" data-view="1"><code>
+<span data-n="222">private fun TimeStep(vm: BookingViewModel) {</span>
+<span data-n="223">    val uiState by vm.uiState.collectAsState()</span>
+<span data-n="224" data-key="t2">    val unavailableSlots = listOf("10:00 AM", "11:30 AM", "02:00 PM")</span>
+<span>    // …</span>
+<span data-n="227" data-key="t0">    SectionHeader("Select Time Slot")</span>
+<span>    // …</span>
+<span data-n="235" data-key="t1">    items(uiState.availableSlots) { slot -></span>
+<span data-n="236" data-key="t1">        TimeSlotChip(</span>
+<span data-n="237" data-key="t1">            time = slot,</span>
+<span data-n="238" data-key="t1">            isSelected = uiState.selectedTime == slot,</span>
+<span data-n="239" data-key="t1 t2">            isAvailable = slot !in unavailableSlots,</span>
+<span data-n="240" data-key="t1">            onClick = { vm.onTimeSelect(slot) }</span>
+<span>    // …</span>
+<span data-n="244" data-key="t3">    PrimaryButton(</span>
+<span data-n="245" data-key="t3">        text = "Next",</span>
+<span data-n="246" data-key="t3">        onClick = vm::onNextFromTime,</span>
+</code></pre>
+              <pre class="code" data-view="2"><code>
+<span data-n="254">private fun ConfirmStep(vm: BookingViewModel, doctorName: String, fee: Int) {</span>
+<span>    // …</span>
+<span data-n="257" data-key="c0">    SectionHeader("Confirm Booking")</span>
+<span>    // …</span>
+<span data-n="260" data-key="c1">    InfoRow(Icons.Outlined.Person, "Doctor: $doctorName", /* … */)</span>
+<span data-n="261">    HorizontalDivider()</span>
+<span data-n="262" data-key="c2">    InfoRow(Icons.Outlined.CalendarToday, uiState.selectedDate, /* … */)</span>
+<span data-n="263">    HorizontalDivider()</span>
+<span data-n="264" data-key="c3">    InfoRow(Icons.Outlined.AccessTime, uiState.selectedTime, /* … */)</span>
+<span>    // …</span>
+<span data-n="280" data-key="c4">    PrimaryButton("Confirm &amp; Pay ₹$fee", onClick = vm::onConfirmBooking, /* … */)</span>
+</code></pre>
+              <pre class="code" data-view="3"><code>
+<span data-n="56" data-key="k0">if (uiState.isConfirmed) {</span>
+<span>    // …</span>
+<span data-n="86" data-key="k1">    "Your appointment with ${doctor.name} is confirmed.",</span>
+<span>    // …</span>
+<span data-n="97" data-key="k2">    InfoRow(Icons.Outlined.CalendarToday, uiState.selectedDate, /* … */)</span>
+<span data-n="98" data-key="k2">    InfoRow(Icons.Outlined.AccessTime, uiState.selectedTime, /* … */)</span>
+<span data-n="99" data-key="k3">    InfoRow(/* … */, "Token #${uiState.generatedTokenNumber}", /* … */)</span>
+</code></pre>
+            </div>
+            <dl class="vars">
+              <div><dt>step</dt><dd data-var="step">CONFIRM</dd></div>
+              <div><dt>selectedDate</dt><dd data-var="date">"Tomorrow"</dd></div>
+              <div><dt>selectedTime</dt><dd data-var="time">"11:00 AM"</dd></div>
+              <div><dt>isConfirmed</dt><dd data-var="done">true</dd></div>
+            </dl>
+          </div>
+
+          <div class="light app">
+            <p class="tab"><b>Book Appointment</b></p>
+            <ol class="stages"><li>Date</li><li>Time Slot</li><li>Confirm</li></ol>
+            <div class="stackup">
+              <div data-view="0">
+                <p class="sub" data-key="d0">Select Date</p>
+                <div class="chips" data-key="d1"><button type="button">Today</button><button type="button">Tomorrow</button><button type="button">Wed, 25 Feb</button><button type="button">Thu, 26 Feb</button><button type="button">Fri, 27 Feb</button><button type="button">Sat, 28 Feb</button></div>
+                <button class="go" type="button" data-key="d2">Next</button>
+              </div>
+              <div data-view="1">
+                <p class="sub" data-key="t0">Select Time Slot</p>
+                <div class="chips slots" data-key="t1"><button type="button">09:00 AM</button><button type="button">09:30 AM</button><button type="button" disabled data-key="t2">10:00 AM</button><button type="button">10:30 AM</button><button type="button">11:00 AM</button><button type="button" disabled data-key="t2">11:30 AM</button><button type="button" disabled data-key="t2">02:00 PM</button><button type="button">02:30 PM</button><button type="button">03:00 PM</button><button type="button">03:30 PM</button><button type="button">04:00 PM</button><button type="button">04:30 PM</button></div>
+                <button class="go" type="button" data-key="t3">Next</button>
+              </div>
+              <div data-view="2">
+                <p class="sub" data-key="c0">Confirm Booking</p>
+                <ul class="facts"><li data-key="c1">Doctor: Dr. Sample</li><li data-key="c2" data-out="date">Tomorrow</li><li data-key="c3" data-out="time">11:00 AM</li></ul>
+                <button class="go" type="button" data-key="c4">Confirm &amp; Pay ₹500</button>
+              </div>
+              <div data-view="3">
+                <p class="sub" data-key="k0">Booking Confirmed!</p>
+                <p data-key="k1">Your appointment with Dr. Sample is confirmed.</p>
+                <ul class="facts"><li data-key="k2"><span data-out="date">Tomorrow</span>, <span data-out="time">11:00 AM</span></li><li data-key="k3">Token #7</li></ul>
+                <button class="go plain" type="button" data-again>Book again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project scheduler" id="scheduler" aria-labelledby="p2">
+        <div class="say">
+          <h2 id="p2">Appointment Scheduler</h2>
+          <div>
+            <p>The booking API behind a clinic. When two people reach for the same slot, a unique key on doctor, date and time lets one of them in. The other gets a 409, and can ask for the next free day.</p>
+            <p class="stack">NestJS, TypeORM, PostgreSQL or SQLite, Jest</p>
+            <p><a class="link" href="https://github.com/Tharunk043/appointment-schedular">Appointment Scheduler on GitHub</a></p>
+          </div>
+        </div>
+
+        <div class="race" data-won="a">
+          <div class="pane req a">
+            <p class="tab"><b>POST</b> /api/appointments</p>
+            <pre class="code"><code>
+<span>{</span>
+<span>  "patientName": "Meera",</span>
+<span>  "appointmentDate": "2030-01-07",</span>
+<span>  "slotTime": "16:45",</span>
+<span>  …</span>
+<span>}</span>
+</code></pre>
+          </div>
+          <div class="pane req b">
+            <p class="tab"><b>POST</b> /api/appointments</p>
+            <pre class="code"><code>
+<span>{</span>
+<span>  "patientName": "Dev",</span>
+<span>  "appointmentDate": "2030-01-07",</span>
+<span>  "slotTime": "16:45",</span>
+<span>  …</span>
+<span>}</span>
+</code></pre>
+          </div>
+
+          <i class="lane a" aria-hidden="true"><b>16:45</b></i>
+          <i class="lane b" aria-hidden="true"><b>16:45</b></i>
+
+          <div class="pane gate">
+            <p class="tab"><b>appointment.entity.ts</b></p>
+            <pre class="code"><code>
+<span data-n="16">@Entity('appointments')</span>
+<span data-n="17" class="key">@Unique('UQ_doctor_date_slot', [</span>
+<span class="key">  'doctorId', 'appointmentDate', 'slotTime'])</span>
+<span data-n="18">export class Appointment {</span>
+</code></pre>
+            <p class="tab"><b>appointments.service.ts</b></p>
+            <pre class="code"><code>
+<span data-n="40" class="thrown">if (this.isUniqueViolation(err)) {</span>
+<span data-n="41" class="thrown">  // Concurrent booking won the race for this slot.</span>
+<span data-n="42" class="thrown">  throw new ConflictException(</span>
+<span class="thrown">    // …</span>
+</code></pre>
+            <p class="send"><button class="btn" type="button" data-send>Send both requests</button></p>
+          </div>
+
+          <div class="pane res a">
+            <p class="tab" role="status"><b data-code>201 Created</b><span data-who>Meera has the slot</span></p>
+            <pre class="code"><code>
+<span>{</span>
+<span>  "success": true,</span>
+<span>  "data": {</span>
+<span>    "slotTime": "16:45",</span>
+<span>    "status": "BOOKED",</span>
+<span>  … }</span>
+</code></pre>
+          </div>
+          <div class="pane res b no">
+            <p class="tab" role="status"><b data-code>409 Conflict</b><span data-who>Dev was second</span></p>
+            <pre class="code"><code>
+<span>{</span>
+<span>  "success": false,</span>
+<span>  "statusCode": 409,</span>
+<span>  "message": "Slot 16:45 on 2030-01-07 was just booked by another patient",</span>
+<span>  … }</span>
+</code></pre>
+          </div>
+
+          <div class="pane next">
+            <p class="tab"><b>GET</b> /api/doctors/{id}/next-available</p>
+            <button class="btn" type="button" data-next>Find the next free day</button>
+          </div>
+          <i class="lane c" aria-hidden="true"><b>next?</b></i>
+          <div class="pane res c">
+            <p class="tab" role="status"><b data-code>200 OK</b><span>Tuesday is free</span></p>
+            <pre class="code"><code>
+<span>"message": "No appointments available today. Next available appointment is on 2030-01-08."</span>
+</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="project shoplive" id="shoplive" aria-labelledby="p3">
+        <div class="say">
+          <h2 id="p3" translate="no">ShopLive</h2>
+          <p>An online shop with a live order tracker. The admin moves an order forward, the server broadcasts it over WebSockets, and the buyer’s tracker follows without a refresh.</p>
+          <p class="stack">React, Spring Boot, STOMP, MongoDB, Redis, Stripe</p>
+          <p><a class="link" href="https://github.com/Tharunk043/ShopLive">ShopLive on GitHub</a></p>
+        </div>
+
+        <div class="light admin">
+          <p class="tab"><b>Admin</b></p>
+          <p class="sub">Desk lamp</p>
+          <p>Order demo-42 is <strong data-status>delivered</strong>.</p>
+          <button class="go" type="button" data-move>Start a new order</button>
+        </div>
+        <div class="light buyer" data-stage="3">
+          <p class="tab"><b>Buyer</b></p>
+          <p class="sub" role="status" data-news>Your desk lamp was delivered</p>
+          <div class="track" aria-hidden="true"><i></i></div>
+          <ol class="stops"><li>Placed</li><li>Confirmed</li><li>Shipped</li><li>Delivered</li></ol>
+        </div>
+
+        <i class="hop"></i><i class="hop"></i><i class="hop"></i><i class="hop"></i>
+        <div class="pane server">
+          <p class="tab"><b>AdminController.java</b></p>
+          <pre class="code"><code>
+<span data-n="149">o.setStatus(status);</span>
+<span data-n="150">orderRepo.save(o);</span>
+<span>// …</span>
+<span data-n="153" class="push">messagingTemplate.convertAndSend(</span>
+<span data-n="154" class="push">  "/topic/order-status",</span>
+<span data-n="155" class="push">  new OrderStatusUpdate(orderId, status)</span>
+<span data-n="156" class="push">);</span>
+</code></pre>
+        </div>
+        <div class="pane wire">
+          <p class="tab"><b>Messages</b></p>
+          <ol class="log" aria-label="Requests and WebSocket messages">
+            <li><b>SUBSCRIBE</b><span>/topic/order-status</span></li>
+            <li class="up"><b>PUT</b><span>/admin/orders/demo-42/status?status=CONFIRMED</span></li>
+            <li class="down"><b>MESSAGE</b><span>{"orderId":"demo-42","status":"CONFIRMED"}</span></li>
+            <li class="up"><b>PUT</b><span>/admin/orders/demo-42/status?status=SHIPPED</span></li>
+            <li class="down"><b>MESSAGE</b><span>{"orderId":"demo-42","status":"SHIPPED"}</span></li>
+            <li class="up"><b>PUT</b><span>/admin/orders/demo-42/status?status=DELIVERED</span></li>
+            <li class="down"><b>MESSAGE</b><span>{"orderId":"demo-42","status":"DELIVERED"}</span></li>
+          </ol>
+        </div>
+        <div class="pane client">
+          <p class="tab"><b>Dashboard.jsx</b></p>
+          <pre class="code"><code>
+<span data-n="85">stompClient.subscribe(</span>
+<span>  "/topic/order-status", (message) => {</span>
+<span data-n="86" class="got">  const update = JSON.parse(message.body);</span>
+<span data-n="88" class="got">  setOrders(prev =></span>
+<span data-n="89" class="got">    prev.map(order =></span>
+<span data-n="90" class="got">      (order.id || order._id) === update.orderId</span>
+<span data-n="91" class="got">        ? { ...order, status: update.status }</span>
+<span data-n="92" class="got">        : order</span>
+</code></pre>
+        </div>
+      </section>
+
+      <section class="project struxaops" id="struxaops" aria-labelledby="p4">
+        <div class="say">
+          <h2 id="p4" translate="no">StruxaOps</h2>
+          <p>What I’m building now: a platform for infrastructure and DevOps work, aimed at scale, observability and developer productivity. It’s still going up, so there is nothing public to open yet.</p>
+        </div>
+        <!-- Three branches coming together into one that is still open. Zero-length strokes with round caps make dots that stay round when the drawing stretches. -->
+        <div class="branches" aria-hidden="true">
+          <svg viewBox="0 0 1000 480" preserveAspectRatio="none">
+            <g class="ahead"><path d="M905 346H1000M850 360H1000M935 374H1000"/></g>
+            <g class="strands">
+              <path style="stroke:var(--sky)" d="M0 100H150C390 100 380 346 610 346H905"/>
+              <path style="stroke:var(--sage)" d="M0 250H190C380 250 400 360 600 360H850"/>
+              <path style="stroke:var(--peach)" d="M0 420H210C380 420 420 374 590 374H935"/>
+            </g>
+            <g class="commits"><path d="M60 100h.01M150 100h.01M90 250h.01M190 250h.01M40 420h.01M130 420h.01M210 420h.01"/></g>
+          </svg>
+          <b>scale</b><b>observability</b><b>developer productivity</b>
+        </div>
+      </section>
+
+      <section class="project persona" id="persona" aria-labelledby="p5">
+        <div class="say">
+          <h2 id="p5" translate="no">PersonaAI</h2>
+          <p>Write an AI persona, chat with it, or put two of them in a debate.</p>
+          <p class="stack">React, Express, MongoDB</p>
+          <p><a class="link" href="https://github.com/Tharunk043/PersonaAI">PersonaAI on GitHub</a></p>
+        </div>
+        <div class="pane conflict">
+          <p class="tab"><b>tabs-or-spaces.md</b><span class="hint">Neither side will merge</span></p>
+          <div class="side ours"><p class="mark">&lt;&lt;&lt;&lt;&lt;&lt;&lt; Pirate Captain</p><p>Tabs, ye scallywag. One press and we sail. Spaces be for folk who count their own biscuits.</p></div>
+          <p class="mark mid">=======</p>
+          <div class="side theirs"><p>Two spaces. Every time. And you will wipe your boots before you touch my indentation.</p><p class="mark">&gt;&gt;&gt;&gt;&gt;&gt;&gt; Strict Victorian Teacher</p></div>
+          <p class="tab"><b>DebateRoom.tsx</b></p>
+          <pre class="code"><code>
+<span data-n="49">const [persona1, setPersona1] = useState('Pirate Captain');</span>
+<span data-n="50">const [persona2, setPersona2] = useState('Strict Victorian Teacher');</span>
+</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <div class="day">
+      <section class="about" id="about" aria-labelledby="who">
+        <article class="readme">
+          <p class="tab"><b>README.md</b></p>
+          <img src="img/tharun.jpg" width="373" height="373" alt="Tharun standing on an open road, hands in jacket pockets" loading="lazy">
+          <div>
+            <h2 id="who">About me</h2>
+            <p class="lead">I like code that ends up in someone’s hands, not only in a repository.</p>
+            <p>I work at a startup, mostly on the backend, and I’ve been building for 2+ years. I ship early, listen to the people using it, and change what isn’t working.</p>
+            <p>I have a B.Tech in Computer Science. I live in India and I’m open to remote work.</p>
+          </div>
+        </article>
+
+        <div class="tools" id="tools">
+          <h2>What I work with</h2>
+          <div class="pane">
+            <p class="tab"><b>tools.ts</b></p>
+            <p><i>export const</i> tools: Record&lt;string, string[]&gt; = {</p>
+            <dl>
+              <div><dt>backend</dt><dd><b>'Java'</b>, <b>'Spring Boot'</b>, <b>'Python'</b>, <b>'FastAPI'</b>, <b>'Node.js'</b>, <b>'NestJS'</b>, <b>'WebSockets'</b>, <b>'REST'</b></dd></div>
+              <div><dt>frontend</dt><dd><b>'React'</b>, <b>'Next.js'</b>, <b>'TypeScript'</b>, <b>'JavaScript'</b>, <b>'Tailwind'</b>, <b>'HTML'</b>, <b>'CSS'</b></dd></div>
+              <div><dt>dataAndCloud</dt><dd><b>'MongoDB'</b>, <b>'MySQL'</b>, <b>'Firebase'</b>, <b>'Docker'</b></dd></div>
+              <div><dt>mobileAndTools</dt><dd><b>'Kotlin'</b>, <b>'Android'</b>, <b>'OpenCV'</b>, <b>'Git'</b>, <b>'Postman'</b>, <b>'Swagger'</b></dd></div>
+            </dl>
+            <p>};</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="talk">
+        <div>
+          <h2 id="talk">Write to me</h2>
+          <p class="lead">I’m looking for a full-time SDE role. If you’re building something exciting, I’d like to hear about it.</p>
+        </div>
+        <ul class="commands">
+          <li><a href="mailto:tharunvelamakuru@gmail.com"><b>Send an email</b><span>tharunvelamakuru@gmail.com</span></a></li>
+          <li class="copy" hidden><button type="button" data-copy><b>Copy the address</b><span>To your clipboard</span></button></li>
+          <li><a href="https://github.com/Tharunk043"><b>GitHub</b><span>Tharunk043</span></a></li>
+          <li><a href="https://linkedin.com/in/tharun-velamakuru"><b>LinkedIn</b><span>tharun-velamakuru</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <p class="toast" role="status"></p>
+
+  <dialog aria-label="Search or jump to a section">
+    <div class="ask">
+      <input type="text" role="combobox" aria-expanded="true" aria-controls="hits" aria-autocomplete="list" aria-label="Search or jump to" placeholder="Search or jump to…" autocomplete="off" spellcheck="false">
+      <button type="button" data-close>Close</button>
+    </div>
+    <div id="hits" role="listbox" aria-label="Results"></div>
+    <p class="none" hidden>No match. Try a project name, “GitHub” or “email”.</p>
+  </dialog>
+</body>
+</html>

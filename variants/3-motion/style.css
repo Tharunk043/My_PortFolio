@@ -1,0 +1,149 @@
+/* Cobalt is reserved for the one circle (and what it turns into). Everything else is ink, paper and flats. */
+:root {
+  --ink: #0d1038; --paper: #f2f5fd; --cobalt: #2036ff;
+  --lemon: #f3ee2c; --tomato: #ff5233; --pink: #ff9fd0;
+  --sky: #a9c9ff; --pale: #dae2f7;
+  --out: cubic-bezier(.23, 1, .32, 1);
+  --edge: clamp(16px, 3.6vw, 64px);
+  scrollbar-width: thin; scrollbar-color: var(--cobalt) var(--paper);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  font: 450 clamp(17px, 1.02rem + .28vw, 21px)/1.42 'Bricolage Grotesque', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -.045em; font-kerning: none; font-variation-settings: 'opsz' 96; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+::selection { background: var(--cobalt); color: #fff; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+main, #film, .hero, .scene { position: relative; }
+main { overflow-x: clip; }
+[hidden] { display: none !important; }
+
+.skip { position: fixed; top: 10px; left: 10px; z-index: 20; padding: 12px 20px; border-radius: 99px; background: var(--ink); color: #fff; transform: translateY(-80px); }
+.skip:focus { transform: none; }
+
+/* header: solid pills, so the text never depends on what is moving underneath */
+header { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; padding: 14px var(--edge); pointer-events: none; }
+header a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 clamp(11px, 1.3vw, 18px); font-size: 16px; font-weight: 600; text-decoration: none; border-radius: 99px; }
+.brand, nav { background: #fff; border-radius: 99px; pointer-events: auto; white-space: nowrap; }
+@media (max-width: 359px) { header a { padding: 0 9px; } }
+header :focus-visible { outline-offset: -4px; border-radius: 99px; }
+
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border: 0; border-radius: 99px;
+  background: var(--ink); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: transform 160ms var(--out);
+}
+.pill.quiet { background: #fff; color: var(--ink); }
+.pill:active { transform: scale(.97); }
+.pill:focus-visible { outline-color: var(--ink); border-radius: 99px; }
+.link { display: inline-block; padding: 10.5px 0; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.link:focus-visible { outline-offset: 0; }
+.stack, .note { font-size: .84em; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* hero */
+.hero { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 100svh; padding: 96px var(--edge) 28px; }
+.name { position: relative; margin: auto 0; font-size: min(100cqi / 4.98, (100svh - 250px) / 1.5); }
+h1 { font-size: 1em; line-height: .78; white-space: nowrap; }
+h1 span { display: block; }
+.name .art { position: absolute; left: 3.62em; bottom: .59em; width: 1.06em; overflow: visible; }
+@media (max-aspect-ratio: 1/1) { /* tall screens: the circle takes the empty half and rests on the name */
+  .name { margin: auto 0 0; }
+  .name .art { left: 1.32em; bottom: 1.305em; width: 3.7em; }
+}
+/* the name waits for its font and main.js, but never longer than 2.5s */
+@media (prefers-reduced-motion: no-preference) { .js .name, .js .hero .intro { animation: show 0s 2.5s both; } }
+@keyframes show { from { opacity: 0; } } /* not visibility: GSAP would read it as the circle's own */
+.intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 48px; }
+.intro > div { display: grid; gap: 10px; }
+.lead { flex: 1 1 320px; max-width: 34ch; font-size: clamp(20px, 1.1rem + .62vw, 28px); font-weight: 550; line-height: 1.24; letter-spacing: -.012em; }
+
+/* drawings */
+.art { display: block; overflow: visible; }
+.scene .art { width: min(100%, 125svh); align-self: center; }
+svg text { font-weight: 700; text-anchor: middle; dominant-baseline: central; letter-spacing: -.02em; }
+svg { fill: var(--ink); }
+.w { fill: #fff; } .c, .dot { fill: var(--cobalt); } .l { fill: var(--lemon); } .t { fill: var(--tomato); } .p { fill: var(--pink); } .s { fill: var(--sky); } .k { fill: var(--ink); }
+.dot text { fill: #fff; }
+.day circle, .slot rect { fill: #fff; } .day .b, .slot .b { fill: #d6d015; }
+.day text { font-size: 42px; font-weight: 600; } .slot text { font-size: 48px; }
+.tick, .hook { fill: none; stroke: #fff; stroke-width: 46; stroke-linecap: round; stroke-linejoin: round; }
+.hook { stroke-width: 11; } .cells text { text-anchor: start; }
+.plan { fill: var(--pale); }
+
+/* projects: base layout is one column, words first, drawing on the floor */
+.scene { display: flex; flex-direction: column; gap: 36px; padding: 88px var(--edge) 40px; background: var(--ground); overflow: clip; }
+.schedula { --ground: var(--lemon); --w: 3.8; } .scheduler { --ground: var(--tomato); --w: 5.42; --lh: .92; }
+.shoplive { --ground: var(--pink); --w: 3.72; } .struxa { --ground: var(--paper); --w: 4.38; }
+.persona { --ground: var(--sky); --w: 4.25; }
+.scheduler, .shoplive, .struxa { padding-bottom: 0; }
+.text { container-type: inline-size; }
+.scene h2 { font-size: min(100cqi / var(--w), 200px, 40svh); line-height: var(--lh, .84); margin: 0 0 .22em -.03em; }
+.scene p { max-width: 46ch; }
+.scene .stack { margin: 14px 0 8px; }
+
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .scene { display: block; min-height: 100svh; padding: 0; }
+  .text { position: relative; width: 37vw; min-height: 100svh; margin-left: var(--edge); padding: 92px 0 48px; display: flex; flex-direction: column; justify-content: end; }
+  .scheduler .text, .shoplive .text { justify-content: start; }
+  .struxa .text { margin-left: auto; margin-right: var(--edge); }
+  .scene h2 { font-size: min(100cqi / var(--w), 26svh); }
+  .scene .art, .stage .art { --a: min(54vw, (100svh - 120px) * 1.25); position: absolute; width: var(--a); right: var(--edge); top: calc(50svh + 30px - var(--a) * .4); }
+  .art.scheduler-art { --a: min(57vw, (100svh - 84px) * 1.25); right: 0; top: calc(100svh - var(--a) * .8); }
+  .art.shoplive-art { --a: min(72vw, (100svh - 150px) * 2); right: -3vw; top: calc(100svh - var(--a) * .5); }
+
+  .art.struxa-art { --a: min(56vw, (100svh - 84px) * 1.25); right: auto; left: 1vw; top: calc(100svh - var(--a) * .8); }
+}
+
+/* film: the drawings share one sticky stage, the words stay in the page */
+.reel { display: none; }
+.film .reel { display: block; position: absolute; inset: 0; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.film .stage .art { z-index: 1; }
+.film .hero, .film .scene { z-index: 1; }
+.film .scene { height: calc(100svh + var(--pin)); background: none; overflow: visible; }
+.film .text { position: sticky; top: 0; height: 100svh; }
+.film .schedula, .film .scheduler, .film .struxa { --pin: 110svh; } .film .shoplive { --pin: 140svh; }
+.film .persona { --pin: 120svh; }
+.ground { position: absolute; overflow: hidden; border-radius: 50%; will-change: transform; }
+.ground i { position: absolute; inset: 0; background: currentColor; will-change: transform; }
+
+/* about */
+.about h2 { font-size: clamp(44px, 7vw, 108px); line-height: .88; }
+.about { display: grid; gap: 36px; padding: 88px var(--edge) calc(13vw + 72px); background: var(--pink); }
+.portrait { position: relative; width: min(100%, 373px); aspect-ratio: 1; }
+.portrait img { position: relative; display: block; width: 100%; height: auto; border-radius: 50%; }
+.portrait::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--cobalt); transform: translate(16%, -9%); }
+.portrait img, .bio, .about dl { position: relative; z-index: 2; }
+.moving .portrait::before { display: none; } /* the travelling circle plays this part */
+.bio { display: grid; gap: 18px; max-width: 60ch; }
+dl { display: grid; gap: 22px 48px; }
+dt { font-size: 1.36em; font-weight: 750; letter-spacing: -.025em; }
+
+/* contact */
+.contact { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 100svh; margin-top: -13vw; padding: calc(13vw + 40px) var(--edge) 40px; background: var(--lemon); border-radius: 50% 50% 0 0 / 13vw 13vw 0 0; }
+.contact { box-shadow: 0 2px var(--lemon); } /* hides a rounding gap at fractional pixel ratios */
+.contact h2 { margin: auto 0; font-size: min(100cqi / 4.76, (100svh - 250px) / .9); line-height: .84; white-space: nowrap; }
+.contact .actions { align-items: center; }
+.mail { min-height: clamp(56px, 5vw, 76px); padding: 0 1.05em; background: var(--cobalt); font-size: clamp(17px, 1.75vw, 27px); letter-spacing: -.01em; }
+.elsewhere { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; min-height: 48px; }
+#copied { font-size: .84em; }
+#dot { z-index: 3; visibility: hidden; position: absolute; left: 0; top: 0; width: 400px; height: 400px; margin: -200px 0 0 -200px; border-radius: 50%; background: var(--cobalt); pointer-events: none; will-change: transform; }
+
+@media (min-width: 900px) {
+  .about { grid-template-columns: 373px 1fr; column-gap: 9vw; align-items: center; padding-top: 120px; }
+  dl, .about .note { grid-column: 1 / -1; }
+  dl { grid-template-columns: repeat(4, 1fr); margin-top: 40px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .link { transition: text-underline-offset 160ms var(--out); }
+  .link:hover, header a:hover { text-decoration-line: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .pill:hover { transform: scale(1.03); }
+  .pill:active { transform: scale(.97); }
+}

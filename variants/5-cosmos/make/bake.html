@@ -1,0 +1,120 @@
+<!doctype html><meta charset="utf-8"><title>Paints the sky pictures in ../img</title>
+<script>
+// Each picture is one function from a point to light. They are far too slow to run live, so they are painted once, here:
+// bake('milky', 2560, 1348, 2) in the console gives a PNG data URL at twice the size. On Windows start Chrome with --use-angle=gl.
+const NOISE = `#version 300 es
+precision highp float; precision highp int; uniform vec2 uSize, uOff; out vec4 o; const float PI=3.14159265;
+float sq(float x){ return x*x; }
+float ramp(float a,float b,float x){ x=clamp((x-a)/(b-a),0.,1.); return x*x*(3.-2.*x); }
+mat2 rot(float a){ return mat2(cos(a),sin(a),-sin(a),cos(a)); }
+uvec3 pcg(uvec3 v){ v=v*1664525u+1013904223u; v.x+=v.y*v.z; v.y+=v.z*v.x; v.z+=v.x*v.y; v^=v>>16u; v.x+=v.y*v.z; v.y+=v.z*v.x; v.z+=v.x*v.y; return v; }
+vec3 rnd(ivec3 p){ return vec3(pcg(uvec3(p+32768)))/4294967295.; }
+int tile=0; // >0: x and y repeat after this many cells
+float gn(vec3 p){
+  ivec3 i=ivec3(floor(p)); vec3 f=p-vec3(i), u=f*f*f*(f*(f*6.-15.)+10.); float s[8];
+  for(int k=0;k<8;k++){ ivec3 c=ivec3(k&1,(k>>1)&1,k>>2), q=i+c; if(tile>0) q.xy=((q.xy%tile)+tile)%tile; s[k]=dot(normalize(rnd(q)*2.-1.),f-vec3(c)); }
+  return mix(mix(mix(s[0],s[1],u.x),mix(s[2],s[3],u.x),u.y),mix(mix(s[4],s[5],u.x),mix(s[6],s[7],u.x),u.y),u.z)*1.5;
+}
+float fbm(vec3 p,int n){ float a=.5,s=0.; for(int k=0;k<n;k++){ s+=a*gn(p); p=p*2.03+vec3(3.1,1.7,5.3); p.xy=rot(.6)*p.xy; a*=.5; } return s; }
+float ridge(vec3 p,int n){ float a=.5,s=0.,w=1.; for(int k=0;k<n;k++){ float r=1.-abs(gn(p)); r*=r*w; w=clamp(r*1.8,0.,1.); s+=a*r; p=p*2.07+vec3(1.3,4.1,2.9); p.xy=rot(.8)*p.xy; a*=.5; } return s; }
+// Faint stars: at most one per cell, brightness mostly low
+vec3 stars(vec2 p,float cells,float seed,float many){
+  vec3 c=vec3(0); p*=cells; ivec2 i=ivec2(floor(p));
+  for(int y=-1;y<2;y++) for(int x=-1;x<2;x++){ ivec3 q=ivec3(i+ivec2(x,y),int(seed)); vec3 r=rnd(q), t=rnd(q+77); if(t.x>many) continue;
+    float d=length(p-vec2(q.xy)-r.xy), b=pow(r.z,7.)*3.+.09; c+=b*exp(-d*d*75./(1.+b*.7))*mix(vec3(1.,.74,.5),vec3(.66,.8,1.),t.y); }
+  return c;
+}`;
+const PAINT = {
+  // The Milky Way from inside. x runs along the band, the centre of the galaxy is at 0,0.
+  milky: `
+vec3 paint(vec2 u){
+  vec2 q=(u*2.-1.)*vec2(1.9,1.0); vec3 w=vec3(q*1.15,2.);
+  vec2 warp=vec2(fbm(w+3.,7),fbm(w+17.,7)); float x=q.x, y=q.y+.13*warp.x+.04*sin(x*1.7+.4);
+  float core=exp(-sq(x/.55)), along=.34+.66*exp(-abs(x)*.9), wide=.17+.13*core;
+  float cloud=clamp(.5+1.25*fbm(vec3(q*vec2(2.3,3.1)+warp*1.2,5.),10),0.,1.5);
+  float disc=exp(-sq(y/wide))*.95+exp(-abs(y)/(wide*1.5))*.16;
+  float light=disc*along*(.10+1.9*cloud*cloud), bulge=exp(-sq(x/.36)-sq(y/.21))*1.5*(.35+cloud)+exp(-sq(x/.13)-sq(y/.085))*2.2;
+  // Dust: a dark river that splits, frays and lets light through
+  vec2 dq=q*vec2(1.6,2.7)+warp*1.5; float veins=ridge(vec3(dq*1.5,8.),10), body=.5+fbm(vec3(dq*1.35,21.),10), gaps=.5+fbm(vec3(q*vec2(1.5,2.2)+warp,27.),6);
+  float mid=exp(-sq((y-.02+.17*warp.y)/(.075+.055*core+.02*abs(x)))), off=exp(-sq(y/(wide*1.3)));
+  float tau=6.*mid*ramp(.30,.78,body*.8+veins*.42)*ramp(.22,.62,gaps)+3.4*off*pow(ramp(.50,.98,veins),1.6)*ramp(.30,.70,body)+1.5*off*ramp(.48,.92,body);
+  vec3 col=light*mix(vec3(.38,.55,1.),vec3(1.,.78,.52),clamp(core*1.1+.30*warp.x,0.,1.))*1.25+bulge*vec3(1.,.66,.34);
+  col+=vec3(1.,.16,.30)*1.1*disc*along*pow(ramp(.12,.60,fbm(vec3(q*3.1+warp*1.4,44.),8)),2.4);
+  col+=vec3(.10,.38,1.)*.5*disc*pow(ramp(.0,.55,fbm(vec3(q*2.2+warp,61.),8)),1.6);
+  float grain=1.+.55*gn(vec3(q*80.,1.))+.45*gn(vec3(q*170.,3.));
+  col*=mix(1.,max(grain,0.),.8); col*=exp(-tau*vec3(.50,.88,1.55));
+  float many=clamp(.05+.95*disc*along+bulge*.3,0.,.95);
+  col+=(stars(q,170.,1.,many)*.55+stars(q,85.,2.,many*.7)*.62+stars(q,46.,3.,many*.30)*.9)*exp(-tau*.45);
+  return col*1.25*ramp(1.9,1.30,abs(q.x))*ramp(1.,.45,abs(q.y));
+}`,
+  // Two whole galaxies, seen from straight above: a grand spiral, and a looser bluer one
+  galaxies: `
+vec3 whirl(vec2 p,float arms,float wind,float seed,vec3 young,vec3 old,float loose,float hub){
+  vec2 p0=p; float r0=length(p); vec2 w=vec2(fbm(vec3(p*2.8,seed),8),fbm(vec3(p*2.8+9.,seed+2.),8)); p+=w*(.085+.09*loose)*ramp(.03,.45,r0);
+  float r=length(p), lr=log(r+.012), ph=atan(p.y,p.x)-wind*lr; vec2 un=vec2(cos(ph),sin(ph)); // un-wound, so streaks follow the arms
+  float drag=fbm(vec3(un*1.6,lr*1.6+seed),8), fine=fbm(vec3(un*3.,lr*4.5+seed*2.),9), puff=fbm(vec3(p*7.,seed+3.),9), lace=ridge(vec3(p*5.+un*.8,seed+lr),9);
+  float arm=.5+.5*cos(arms*ph+2.4*drag+1.1*puff), spur=.5+.5*cos(arms*2.*ph+1.6+4.*drag+1.5*puff);
+  float a=pow(arm,mix(3.4,2.1,loose))+.34*pow(spur,4.)*ramp(.2,.5,r);
+  float disc=exp(-r*3.4)*ramp(.98,.50,r+.16*w.x), start=ramp(hub*.6,hub*2.8,r);
+  float gas=clamp(.55+1.1*fine+.9*puff,0.,2.), knots=ramp(.05,.55,fbm(vec3(p*15.,seed+5.),7));
+  vec3 col=old*(disc*.42*(.4+gas)*ramp(.95,.25,r)+1.3*exp(-r/hub*1.15)+2.4*exp(-sq(r/(hub*.6))));
+  col+=young*disc*a*start*(1.5*gas*gas+7.*knots*knots*gas)*2.3;
+  col+=vec3(1.,.20,.34)*disc*a*start*pow(ramp(.16,.60,fbm(vec3(p0*19.,seed+11.),4)),1.5)*5.5;
+  float lane=pow(.5+.5*cos(arms*ph+1.15+2.4*drag+1.1*puff),4.)*ramp(.30,.95,lace+.5*puff)*4.2+pow(ramp(.55,1.05,lace),1.5)*2.2*ramp(-.3,.3,puff);
+  col*=exp(-lane*ramp(hub*.35,hub*1.9,r)*ramp(.95,.5,r)*vec3(.60,.98,1.6)); // dust hugs the inner edge of each arm
+  float many=clamp(disc*(.25+3.*a),0.,.95);
+  col+=(stars(p0,120.,seed,many)*.38+stars(p0,64.,seed+1.,many*.45)*.7)*mix(vec3(1),young,.6)*start;
+  col+=young*.05*exp(-r*2.6)*ramp(1.,.5,r);
+  return col*1.35*ramp(1.,.80,r0);
+}
+vec3 paint(vec2 u){
+  bool b=u.x>.5; vec2 p=vec2(fract(u.x*2.),u.y)*2.-1.;
+  return b?whirl(p,3.,2.1,37.,vec3(.22,.52,1.),vec3(1.,.84,.62),1.,.055):whirl(p,2.,2.75,4.,vec3(.30,.56,1.),vec3(1.,.64,.32),.25,.085);
+}`,
+  // Star nursery: a lit wall of dust under a blue sky of thin gas
+  nebula: `
+vec2 curl(vec2 q,float s){ return vec2(fbm(vec3(q,s),6),fbm(vec3(q+5.,s+6.),6)); }
+float wall(vec2 q){ // >0 inside the dust
+  vec2 w=curl(q*1.1,3.);
+  float top=-.16+.30*sin(q.x*1.35+.9)+.15*sin(q.x*3.1+2.2)+.45*w.x;
+  float x=q.x+.10*w.y, pillar=.62*exp(-sq((x-.50+.10*sin(q.y*3.+1.))/.15))+.40*exp(-sq((x+.34+.06*sin(q.y*4.))/.12))+.26*exp(-sq((x-1.10+.05*sin(q.y*5.+2.))/.10));
+  return (top+pillar-q.y)*1.1+.62*fbm(vec3(q*1.7+w*1.1,14.),7);
+}
+// How thick the gas is: billows on billows, never sharp
+float billow(vec2 q){ vec2 w=curl(q*1.3,41.); float s=0.,a=.5; vec3 p=vec3(q*1.9+w*1.1,52.); for(int k=0;k<8;k++){ s+=a*(1.-sqrt(sq(gn(p))+.010)*1.7); p=p*2.05+vec3(1.3,4.1,2.9); p.xy=rot(.7)*p.xy; a*=.46; } return s; }
+vec3 paint(vec2 u){
+  vec2 q=(u*2.-1.)*vec2(1.8,1.35), sun=vec2(.62,1.75), lamp=normalize(sun-q); float far=length(sun-q), d=wall(q), h=billow(q), lit=0., k=1.;
+  for(float s=.012;s<.30;s*=2.){ lit+=clamp((h-billow(q+lamp*s))/(s*3.2+.05),-1.,1.)*k; k*=.80; } // is there less gas towards the light, near and far
+  lit=clamp(.46+.30*lit,0.,1.3); float deep=ramp(0.,1.35,d);
+  vec2 w=curl(q*.9,71.); float haze=clamp(.5+fbm(vec3(q*1.15+w*1.5,81.),10),0.,1.2), veil=billow(q*.8+w*.8+7.);
+  vec3 sky=mix(vec3(.004,.022,.070),vec3(.030,.190,.330),ramp(.28,.90,haze))*(.35+1.1*haze)+vec3(.09,.36,.52)*pow(ramp(.62,.98,veil),2.)*.55*haze;
+  sky+=vec3(.36,.62,.78)*.38*exp(-far*1.35)+vec3(.95,.36,.14)*.55*exp(-max(-d,0.)*3.6)*(.25+haze*haze);
+  float thick=ramp(.35,1.,h);
+  vec3 dust=mix(vec3(1.,.40,.12),vec3(.36,.07,.045),deep)*(.045+1.35*lit*lit)*mix(1.,.38,deep)*(.35+1.05*exp(-far*.55))*(.55+.7*thick);
+  dust=mix(dust,vec3(.018,.012,.020),ramp(.55,.25,h+.25*lit)*.75); // cold dark folds
+  dust+=vec3(.10,.20,.30)*.22*pow(clamp(1.-lit,0.,1.),2.)*(1.-deep); // blue sky light in the shade
+  float edge=ramp(-.10,.13,d+.10*(h-.7)), rim=exp(-sq((d-.05)/.075))+.30*exp(-max(d,0.)*4.)*step(0.,d);
+  vec3 col=mix(sky,dust,edge)+vec3(1.,.62,.32)*rim*(.12+.85*lit)*(.25+.95*exp(-far*.6))*.85;
+  col+=(stars(q,95.,5.,.26)*.42+stars(q,44.,6.,.13)*.8)*(1.-edge);
+  return col*1.15;
+}`,
+  // Four plain noises that tile, for things that move live: disc streaks, wormhole walls, cloud
+  noise: `
+vec3 paint(vec2 u){ tile=8; vec3 p=vec3(u*8.,0.); float a=0.,b=0.,c=0.,k=.5; vec3 q=p;
+  for(int i=0;i<7;i++){ a+=k*gn(q+vec3(0,0,3)); b+=k*gn(q+vec3(0,0,11)); c+=k*(1.-abs(gn(q+vec3(0,0,23)))*2.); k*=.5; q.xy*=2.; tile*=2; }
+  return vec3(.5+a*.95,.5+b*.95,c*1.02); }`,
+};
+window.bake = (name, w, h, ss) => {
+  const c = document.createElement('canvas'); c.width = w * ss; c.height = h * ss;
+  const gl = c.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false }), p = gl.createProgram();
+  const raw = name === 'noise';
+  [`#version 300 es\nvoid main(){ gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1); }`,
+   NOISE + PAINT[name] + `void main(){ vec3 c=paint(gl_FragCoord.xy/uSize); o=vec4(${raw ? 'c' : 'pow(1.-exp(-max(c,0.)),vec3(1./2.2))'}+(rnd(ivec3(gl_FragCoord.xy,9))-.5)/255.,1); }`].forEach((src, i) => {
+    const s = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); });
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  gl.useProgram(p); gl.viewport(0, 0, c.width, c.height); gl.uniform2f(gl.getUniformLocation(p, 'uSize'), c.width, c.height); gl.enable(gl.SCISSOR_TEST);
+  for (let y = 0; y < c.height; y += 128) for (let x = 0; x < c.width; x += 128) { gl.scissor(x, y, 128, 128); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish(); } // small tiles, or Windows resets the graphics driver
+  return c.toDataURL('image/png');
+};
+</script>

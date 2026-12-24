@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tharun Velamakuru, full stack developer</title>
+  <meta name="description" content="Tharun Velamakuru is a full stack developer in India who builds apps where one person acts and everyone else sees it happen. Open to full-time SDE roles.">
+  <meta name="theme-color" content="#070613">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23b9c6ff'/%3E%3Cstop offset='.5' stop-color='%233450f0'/%3E%3Cstop offset='1' stop-color='%23150f4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23070613'/%3E%3Cpath d='M5 9c7-5 11 4 22-1v7c-6 3-8 1-8 5v7l-7-3v-5c0-4-3-4-7-3z' fill='url(%23a)'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Not render-blocking: a slow font server must not hold the page back -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..600&display=swap"></noscript>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('live')</script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="silk" aria-hidden="true"></canvas>
+
+  <header>
+    <a class="brand" href="#top" translate="no">Tharun<span> Velamakuru</span></a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="motion" type="button" aria-label="Pause motion" hidden><i aria-hidden="true"></i></button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" data-scene="0">
+      <div class="stage" aria-hidden="true"></div>
+      <div class="copy">
+        <h1 translate="no"><span><b>Tharun</b></span> <span><b>Velamakuru</b></span></h1>
+        <div class="intro">
+          <p class="lead">I’m a full stack developer. I build apps where one person acts and everyone else sees it happen.</p>
+          <p class="actions">
+            <a class="button" href="#work">See the work</a>
+            <a class="link" href="#contact">Contact me</a>
+          </p>
+          <p class="note">Open to full-time SDE roles, in India or remote.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="work">
+      <section class="project right" data-scene="1" aria-labelledby="p1">
+        <div class="pin">
+          <div class="stage" aria-hidden="true">
+            <span class="cue">Date</span><span class="cue">Time</span><span class="cue">Confirm</span>
+          </div>
+          <div class="copy">
+            <h2 id="p1" translate="no">Schedula</h2>
+            <p>An appointment app for doctors and patients. Find a doctor, pick a date, pick a time, confirm. It’s live, with 10+ people using it.</p>
+            <p class="stack">Kotlin, Jetpack Compose, Material 3</p>
+            <p><a class="link" href="https://github.com/Tharunk043/Schedula">Android prototype on GitHub</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="project below" data-scene="2" aria-labelledby="p2">
+        <div class="pin">
+          <div class="stage" aria-hidden="true">
+            <span class="cue">201, booked</span><span class="cue">409, taken</span><span class="cue">Next free day</span>
+          </div>
+          <div class="copy">
+            <h2 id="p2">Appointment Scheduler</h2>
+            <div>
+              <p>The booking API behind a clinic. When two people reach for the same slot, a unique key on doctor, date and time lets one of them in. The other gets a 409, and can ask for the next free day.</p>
+              <p class="stack">NestJS, TypeORM, PostgreSQL or SQLite, Jest</p>
+              <p><a class="link" href="https://github.com/Tharunk043/appointment-schedular">Appointment Scheduler on GitHub</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project above" data-scene="3" aria-labelledby="p3">
+        <div class="pin">
+          <div class="stage" aria-hidden="true">
+            <span class="cue">Admin<b>Placed</b></span><span class="cue">Buyer<b>Placed</b></span>
+          </div>
+          <div class="copy">
+            <h2 id="p3" translate="no">ShopLive</h2>
+            <div>
+              <p>An online shop with a live order tracker. The admin moves an order forward, the server broadcasts it over WebSockets, and the buyer’s tracker follows without a refresh.</p>
+              <p class="stack">React, Spring Boot, STOMP, MongoDB, Redis, Stripe</p>
+              <p><a class="link" href="https://github.com/Tharunk043/ShopLive">ShopLive on GitHub</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project loom" data-scene="4" aria-labelledby="p4">
+        <div class="pin">
+          <div class="stage" aria-hidden="true"></div>
+          <div class="copy">
+            <h2 id="p4" translate="no">StruxaOps</h2>
+            <p>What I’m building now: a platform for infrastructure and DevOps work, aimed at scale, observability and developer productivity. It’s still going up, so there is nothing public to open yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="project between" data-scene="5" aria-labelledby="p5">
+        <div class="pin">
+          <div class="stage" aria-hidden="true"></div>
+          <div class="copy">
+            <h2 id="p5" translate="no">PersonaAI</h2>
+            <p>Write an AI persona, chat with it, or put two of them in a debate.</p>
+            <p class="stack">React, Express, MongoDB</p>
+            <p><a class="link" href="https://github.com/Tharunk043/PersonaAI">PersonaAI on GitHub</a></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="rest" data-scene="6">
+      <div class="stage" aria-hidden="true"></div>
+      <section class="about" id="about" aria-labelledby="who">
+        <img src="img/tharun.jpg" width="373" height="373" alt="Tharun standing on an open road, hands in jacket pockets" loading="lazy">
+        <div class="bio">
+          <h2 id="who">About me</h2>
+          <p>I like code that ends up in someone’s hands, not only in a repository. I work at a startup, mostly on the backend, and I’ve been building for 2+ years. I ship early, listen to the people using it, and change what isn’t working.</p>
+          <p>I have a B.Tech in Computer Science. I live in India and I’m open to remote work.</p>
+        </div>
+        <dl>
+          <div><dt>Backend</dt><dd>Java, Spring Boot, Python, FastAPI, Node.js, NestJS, WebSockets, REST</dd></div>
+          <div><dt>Frontend</dt><dd>React, Next.js, TypeScript, JavaScript, Tailwind, HTML, CSS</dd></div>
+          <div><dt>Data and cloud</dt><dd>MongoDB, MySQL, Firebase, Docker</dd></div>
+          <div><dt>Mobile and tools</dt><dd>Kotlin, Android, OpenCV, Git, Postman, Swagger</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <section class="contact" id="contact" data-scene="7" aria-labelledby="talk">
+      <div class="stage" aria-hidden="true"></div>
+      <div class="copy">
+        <h2 id="talk">Write to me</h2>
+        <p>I’m looking for a full-time SDE role. If you’re building something exciting, I’d like to hear about it.</p>
+        <p class="mail"><a href="mailto:tharunvelamakuru@gmail.com">tharunvelamakuru@<wbr>gmail.com</a></p>
+        <p class="actions">
+          <button class="button" id="copy" type="button" data-email="tharunvelamakuru@gmail.com" hidden>Copy address</button>
+          <a class="link" href="https://github.com/Tharunk043">GitHub</a>
+          <a class="link" href="https://linkedin.com/in/tharun-velamakuru">LinkedIn</a>
+        </p>
+        <p id="copied" role="status"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
